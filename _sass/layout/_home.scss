@@ -239,9 +239,8 @@
 /* Never animate layout dimensions while a new document is settling. */
 .home-profile *, .academic-home .page__content p, .academic-home .page__title { transition: color .18s ease, background-color .18s ease; }
 
-/* A modest right gutter shortens reading lines without crowding the rows. */
+/* Keep the profile anchored once there is room beside the content. */
 @media (min-width: 925px) {
-  .academic-home-page .academic-home { grid-template-columns: 220px minmax(0, 1fr) 96px; }
   .academic-home-page .home-content { grid-column: 2; }
   .academic-home-page .home-profile {
     position: fixed;
@@ -251,6 +250,11 @@
     overflow-y: auto;
     scrollbar-width: thin;
   }
+}
+
+/* Reserve a reading gutter only on wide screens; tablets use both columns. */
+@media (min-width: $x-large) {
+  .academic-home-page .academic-home { grid-template-columns: 220px minmax(0, 1fr) 96px; }
 }
 
 /* Academic rows: title first, then authors/dates, description, and resources. */
@@ -276,7 +280,7 @@
 .academic-home-page .research-toolbar { margin-bottom: 16px; gap: 12px 20px; }
 .academic-home-page .home-demo-note { font-size: 13px; line-height: 1.5; }
 @media (min-width: 925px) and (max-width: 1100px) {
-  .academic-home-page .academic-home { grid-template-columns: 220px minmax(0, 1fr) 48px; gap: 24px; }
+  .academic-home-page .academic-home { gap: 24px; }
 }
 @media (max-width: 767px) {
   .academic-home-page .institution-card { grid-template-columns: 1fr; gap: 16px; }
