@@ -7,21 +7,22 @@ on:
       - "images/education/**/*.jpeg"
       - "images/education/**/*.png"
       - "images/education/**/*.gif"
-      - "images/portfolio/**/*.jpg"
-      - "images/portfolio/**/*.jpeg"
-      - "images/portfolio/**/*.png"
-      - "images/portfolio/**/*.gif"
+      - "images/chips/**/*.jpg"
+      - "images/chips/**/*.jpeg"
+      - "images/chips/**/*.png"
+      - "images/chips/**/*.gif"
       - "images/posts/**/*.jpg"
       - "images/posts/**/*.jpeg"
       - "images/posts/**/*.png"
       - "images/posts/**/*.gif"
-      - "images/publication/**/*.jpg"
-      - "images/publication/**/*.jpeg"
-      - "images/publication/**/*.png"
-      - "images/publication/**/*.gif"
+      - "images/research/**/*.jpg"
+      - "images/research/**/*.jpeg"
+      - "images/research/**/*.png"
+      - "images/research/**/*.gif"
       - "_posts/**/*.md"
       - "_pages/**/*.md"
-      - "_data/publications.yml"
+      - "_data/chips.yml"
+      - "_data/research.yml"
   workflow_dispatch:
 
 permissions:
@@ -55,6 +56,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images _posts _portfolio _pages _includes _data _layouts
+          git add -A -- images _posts _pages _includes _data _layouts
           git commit -m "Optimize website media"
           git push

@@ -5,18 +5,8 @@
     <button type="button" data-entry-filter="all" aria-pressed="false" aria-controls="research-results">All Publications</button>
   </div>
 </div>
-<p class="home-demo-note">Demo content — placeholder publications and authors for previewing this layout.</p>
+{% if site.data.research.size > 0 %}
 <div class="research-results" id="research-results" data-research-results>
-{% for number in (1..4) %}
-  <article class="institution-card" data-selected="{% if number <= 2 %}true{% else %}false{% endif %}"{% if number > 2 %} hidden{% endif %}>
-    <div class="institution-card__media demo-media"><img src="{{ '/images/500x300.png' | relative_url }}" alt="Research placeholder {{ number }}" width="500" height="300" loading="lazy"></div>
-    <div class="institution-card__body">
-      <h3>Research project — placeholder {{ number }}</h3>
-      <p class="research-authors">Example Author A<sup>*</sup>, Example Author B<sup>*†</sup>, Example Contributor<sup>§</sup></p>
-      <p class="research-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <p class="research-venue"><strong>Demo publication · details coming soon</strong></p>
-      <div class="home-demo-links"><span><i class="fas fa-file-alt" aria-hidden="true"></i> Paper forthcoming</span><span><i class="fab fa-github" aria-hidden="true"></i> Code forthcoming</span></div>
-    </div>
-  </article>
-{% endfor %}
+  {% for entry in site.data.research %}{% include home/academic-entry.html entry=entry %}{% endfor %}
 </div>
+{% else %}<p class="home-placeholder" id="research-results">Coming soon.</p>{% endif %}

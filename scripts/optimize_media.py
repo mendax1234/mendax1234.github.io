@@ -16,15 +16,14 @@ from PIL import Image, ImageOps, ImageSequence, UnidentifiedImageError
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DIRECTORIES = (
     REPO_ROOT / "images" / "education",
-    REPO_ROOT / "images" / "portfolio",
+    REPO_ROOT / "images" / "chips",
     REPO_ROOT / "images" / "posts",
-    REPO_ROOT / "images" / "publication",
+    REPO_ROOT / "images" / "research",
 )
 SOURCE_EXTENSIONS = {".gif", ".jpg", ".jpeg", ".png"}
 REFERENCE_EXTENSIONS = {".html", ".md", ".markdown", ".yml", ".yaml", ".json", ".scss", ".css"}
 REFERENCE_ROOTS = (
     REPO_ROOT / "_posts",
-    REPO_ROOT / "_portfolio",
     REPO_ROOT / "_pages",
     REPO_ROOT / "_includes",
     REPO_ROOT / "_data",
@@ -42,7 +41,7 @@ def parse_args() -> argparse.Namespace:
         "directories",
         nargs="*",
         type=Path,
-        help="Directories to scan (defaults to education, portfolio, posts, and publication).",
+        help="Directories to scan (defaults to education, chips, posts, and research).",
     )
     parser.add_argument("--quality", type=int, default=82, choices=range(1, 101))
     parser.add_argument(

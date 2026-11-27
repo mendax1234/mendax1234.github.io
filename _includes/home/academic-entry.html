@@ -1,0 +1,25 @@
+{% assign entry = include.entry %}
+<article class="institution-card" data-entry-id="{{ entry.id | escape }}" data-selected="{{ entry.selected | default: false }}"{% unless entry.selected %} hidden{% endunless %}>
+  {% if entry.image %}
+  <div class="institution-card__media demo-media">
+    <img src="{% if entry.image contains '://' %}{{ entry.image | escape }}{% else %}{{ entry.image | relative_url }}{% endif %}" alt="{{ entry.image_alt | default: entry.title | escape }}" width="500" height="300" loading="lazy" decoding="async">
+  </div>
+  {% endif %}
+  <div class="institution-card__body">
+    <h3>{{ entry.title | escape }}</h3>
+    {% if entry.placeholder %}<p class="home-demo-note">Placeholder entry</p>{% endif %}
+    {% if entry.authors.size > 0 %}
+    <p class="research-authors">{% for author in entry.authors %}{% if author.url %}<a href="{{ author.url | escape }}">{{ author.name | escape }}</a>{% else %}{{ author.name | escape }}{% endif %}{% if author.markers %}<sup>{{ author.markers | escape }}</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    {% endif %}
+    {% if entry.description %}<div class="research-description">{{ entry.description | markdownify }}</div>{% endif %}
+    {% if entry.venue %}<p class="research-venue"><strong>{{ entry.venue | escape }}</strong></p>{% endif %}
+    {% if entry.status %}<p class="research-venue">{{ entry.status | escape }}</p>{% endif %}
+    {% if entry.links.size > 0 %}
+    <div class="academic-entry-links">
+      {% for link in entry.links %}{% if link.url and link.url != empty %}
+      <a href="{{ link.url | escape }}">{% case link.icon %}{% when 'paper' %}<i class="fas fa-file-alt" aria-hidden="true"></i>{% when 'code' %}<i class="fab fa-github" aria-hidden="true"></i>{% when 'website' %}<i class="fas fa-globe" aria-hidden="true"></i>{% when 'video' %}<i class="fas fa-play" aria-hidden="true"></i>{% endcase %} {{ link.label | escape }}</a>
+      {% endif %}{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>

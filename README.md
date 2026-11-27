@@ -1,17 +1,19 @@
 # Wenbo (Daniel) Zhu's Academic Website
 
-This repository powers a modern redesigned academic personal website based on Academic Pages and Minimal Mistakes. It keeps the Jekyll/GitHub Pages publishing model, but updates the visual system with compact cards, responsive grids, dark-mode friendly styling, publication and portfolio previews, and a floating table of contents for long posts.
+This repository powers a modern redesigned academic personal website based on Academic Pages and Minimal Mistakes. It keeps the Jekyll/GitHub Pages publishing model, but updates the visual system with compact cards, responsive grids, dark-mode friendly styling, data-driven academic previews, and a floating table of contents for long posts.
 
 ## Structure
 
-- `_pages/`: top-level pages such as home, blog archive, portfolio, awards, and publications.
-- `_posts/`: blog posts.
-- `_portfolio/`: portfolio entries when using collection-based pages.
-- `_publications/`: publication entries when using collection-based pages.
-- `_data/`: structured data for cards, navigation, author info, and site content.
-- `_sass/layout/`: component styles for cards, navigation, pages, sidebars, publications, portfolio, and blog posts.
-- `images/`: site images and media previews.
-- `files/`: downloadable assets such as PDFs.
+- `_pages/`: About, blog archive, tag/category archives, sitemap, and 404.
+- `_posts/`: published blog posts.
+- `_data/`: `navigation.yml`, `ui-text.yml`, `news.yml`, `chips.yml`, and `research.yml`.
+- `_includes/` and `_layouts/`: shared Jekyll templates, including the dormant data-driven chip and research sections.
+- `_sass/layout/`: site and component styles.
+- `assets/`: CSS, JavaScript, fonts, and other runtime assets.
+- `images/`: profile, education, post images, and media previews.
+- `scripts/`: local media preparation tools.
+
+The unused draft/publication/talk/teaching collections, example pages, CV data, download files, and talk-map generator have been removed. Add future chips and research through YAML rather than the old collections.
 
 ## Local Development
 
@@ -24,11 +26,16 @@ bundle exec jekyll serve
 
 The site will be available at `http://localhost:4000`.
 
-If local Ruby setup is inconvenient, use the provided Docker setup:
+## JavaScript build tools
+
+`package.json` is required only when changing the bundled JavaScript sources. The deployed site uses the committed `assets/js/main.min.js`; GitHub Pages does not need Node to serve it.
 
 ```bash
-docker compose up
+npm install
+npm run build:js
 ```
+
+This bundles jQuery, the responsive navigation plugin, and `assets/js/_main.js`. The other JavaScript modules are served directly. Keep the package manifest and source files so the bundle can be rebuilt. Docker/devcontainer configuration and the old Markdown generators have been removed.
 
 ## Media Guidelines
 
@@ -37,11 +44,10 @@ Use optimized JPG, PNG, WebP, or MP4 files. Keep file sizes modest because these
 | Surface | Ratio | Notes |
 | --- | ---: | --- |
 | Education logos | `16:9` | Transparent 600 × 338px WebP canvas; centered logo occupies 64% of the image width. Frame remains responsive. |
-| Publication media | `4:3` | Used as a full-bleed left preview in publication cards. Important content is centered automatically. |
-| Portfolio media | `4:3` | Used as a full-bleed left preview in portfolio cards. Center key visual details to avoid edge cropping. |
+| Research/chip previews | `16:9` | Preview frames for the optional YAML-driven homepage sections. |
 | Blog post media | `2:1` | Used in compact blog cards and social previews. Works best with clear subject matter and limited text. |
 
-For publication and portfolio cards, the left media panel stretches to the card height, while the card height is determined by the right-side content. On mobile, media stacks above the content with a fixed preview height.
+Research and chip rows use an image beside their text. On mobile, the image stacks above the text.
 
 ## Deployment
 
@@ -49,8 +55,8 @@ Push changes to the GitHub Pages branch for this repository. GitHub Pages builds
 
 ## Media Optimization
 
-Raster images added under `images/education`, `images/portfolio`,
-`images/posts`, or `images/publication` are automatically converted to WebP
+Raster images added under `images/education`, `images/chips`,
+`images/posts`, or `images/research` are automatically converted to WebP
 by GitHub Actions. SVG files stay as SVG because they are already efficient
 vector assets. Animated GIFs are converted to animated WebP without dropping
 their frames. The workflow keeps the original raster image as the source,
@@ -109,11 +115,6 @@ commit, which causes another GitHub Pages deployment.
 
 This site is built from the Academic Pages/Minimal Mistakes ecosystem and customized for Wenbo (Daniel) Zhu's academic portfolio, writing, projects, and publications.
 
-<div align="center">
-  <a href="https://clustrmaps.com/site/1bwc7" title="Visit tracker">
-    <img src="https://clustrmaps.com/map_v2.png?cl=ffffff&w=500&t=tt&d=Z-7P-c__jyKWkEFWv6kpimyIUKQSYn8vWo0XVWtk0gE" alt="ClustrMaps" />
-  </a>
-</div>
 
 ### Education logo sizing
 
@@ -124,3 +125,19 @@ Keep the existing responsive **16:9 education frames** and row layout. Adjust th
 - Current assets: `images/education/EPFL-trimmed.webp` and `images/education/NUS-trimmed.webp`, both **600 × 338px**. The filenames are retained for compatibility.
 - CSS displays the entire canvas without additional image padding. The frame supplies the rounded corners and theme background.
 - Originals remain unchanged. To regenerate, install Pillow (`python -m pip install Pillow`) and run `python scripts/prepare_education_logos.py` from the repository root. Change `LOGO_WIDTH` to adjust only the mark's size.
+
+## Homepage research and chip data
+
+The homepage intentionally continues to show **Coming soon** for Chip Gallery and Research. Its content is unchanged by the template cleanup.
+
+Future entries live in `_data/chips.yml` and `_data/research.yml`; each currently contains two clearly marked placeholders. Replace these with your real content before enabling the sections. Both use:
+
+- `id`: a unique identifier.
+- `title`, `image`, `image_alt`, `description`: card content; descriptions support Markdown.
+- `selected`: `true` for the initial Selected view, `false` for the All view only.
+- `placeholder`: keep `true` for examples; remove it or set `false` for real work.
+- `links`: a list of `{label, url, icon}` resources. Supported icons: `paper`, `code`, `website`, `video`. Use `[]` when there are no resources; no inactive buttons are generated.
+
+Research also supports `authors` (each with `name`, optional `url`, and optional `markers`) and `venue`. Author markers such as `*`, `†`, and `§` render as superscripts. Chips support a `status` line.
+
+When ready, replace the corresponding Coming soon paragraph in `_pages/about.md` with `{% include home/chip-gallery.html %}` or `{% include home/research.html %}`. Both templates use the shared `_includes/home/academic-entry.html` and preserve the Selected/All controls.

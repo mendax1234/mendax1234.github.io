@@ -1,0 +1,21 @@
+# Sample entries only. Newest first; replace with real chips before displaying.
+# selected controls the initial Selected view. Empty links are not rendered.
+- id: chip-example-1
+  title: "Chip placeholder 1"
+  selected: true
+  placeholder: true
+  image: /images/500x300.png
+  image_alt: "Placeholder for a future chip image"
+  description: "Replace this text with the chip architecture, implementation, and your contribution."
+  status: "Details coming soon"
+  links: []
+
+- id: chip-example-2
+  title: "Chip placeholder 2"
+  selected: false
+  placeholder: true
+  image: /images/500x300.png
+  image_alt: "Placeholder for a future chip image"
+  description: "Replace this text with a second chip description."
+  status: "Details coming soon"
+  links: []

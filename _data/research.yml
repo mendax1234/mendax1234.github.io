@@ -1,0 +1,30 @@
+# Sample entries only. Newest first; replace with real research before displaying.
+# Author markers are rendered as superscripts. Supported legend: *, dagger, section.
+- id: research-example-1
+  title: "Research placeholder 1"
+  selected: true
+  placeholder: true
+  image: /images/500x300.png
+  image_alt: "Placeholder for a future research preview"
+  authors:
+    - name: "Example Author A"
+      markers: "*"
+    - name: "Example Author B"
+      markers: "*†"
+    - name: "Example Contributor"
+      markers: "§"
+  description: "Replace this text with the research problem, approach, and contribution."
+  venue: "Venue and year coming soon"
+  links: []
+
+- id: research-example-2
+  title: "Research placeholder 2"
+  selected: false
+  placeholder: true
+  image: /images/500x300.png
+  image_alt: "Placeholder for a future research preview"
+  authors:
+    - name: "Example Author"
+  description: "Replace this text with a second research description."
+  venue: "Venue and year coming soon"
+  links: []

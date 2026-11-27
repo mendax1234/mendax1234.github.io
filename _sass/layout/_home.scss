@@ -343,3 +343,13 @@ html.is-navigating, html.is-navigating a { cursor: progress; }
 .academic-blog .page__content p[align="center"] { text-align: center; }
 .academic-blog .page__content p[align="left"] { text-align: left; }
 .academic-blog .page__content p[align="right"] { text-align: right; }
+.academic-entry-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.academic-entry-links a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border: 1px solid var(--global-border-color); border-radius: 20px;
+  font-size: 14px; line-height: 1.4; color: var(--global-text-color);
+  background: var(--global-code-background-color); text-decoration: none;
+  transition: color .18s ease, border-color .18s ease;
+  &:hover { color: var(--global-link-color); border-color: var(--global-link-color); }
+  &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
+}
