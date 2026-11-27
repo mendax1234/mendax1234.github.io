@@ -30,10 +30,10 @@ I do see a link between the early days of computing and today's AI infrastructur
 {% include home/news.html %}
 
 ## 🖼️ Chip Gallery {#chip-gallery}
-<p class="home-placeholder">Coming soon.</p>
+{% include home/chip-gallery.html %}
 
 ## 📑 Research {#research}
-<p class="home-placeholder">Coming soon.</p>
+{% include home/research.html %}
 
 ## 🎓 Education {#education}
 

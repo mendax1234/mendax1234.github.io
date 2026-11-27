@@ -1,11 +1,12 @@
+{% assign chip_entries = site.data.chips | where_exp: "entry", "entry.placeholder != true" %}
+{% if chip_entries.size > 0 %}
 <div class="research-toolbar">
   <div class="publication-switch" role="group" aria-label="Chip gallery view">
     <button type="button" data-entry-filter="selected" aria-pressed="true" aria-controls="chip-results">Selected</button>
     <button type="button" data-entry-filter="all" aria-pressed="false" aria-controls="chip-results">All Chips</button>
   </div>
 </div>
-{% if site.data.chips.size > 0 %}
 <div class="research-results" id="chip-results">
-  {% for entry in site.data.chips %}{% include home/academic-entry.html entry=entry %}{% endfor %}
+  {% for entry in chip_entries %}{% include home/academic-entry.html entry=entry %}{% endfor %}
 </div>
-{% else %}<p class="home-placeholder" id="chip-results">Coming soon.</p>{% endif %}
+{% else %}<p class="home-placeholder" id="chip-results">Coming soon, hopefully.</p>{% endif %}

@@ -1,3 +1,5 @@
+{% assign research_entries = site.data.research | where_exp: "entry", "entry.placeholder != true" %}
+{% if research_entries.size > 0 %}
 <div class="research-toolbar">
   <div class="publication-legend"><span>* equal contribution</span><span>† second authors</span><span>§ core contributors</span></div>
   <div class="publication-switch" role="group" aria-label="Research view">
@@ -5,8 +7,7 @@
     <button type="button" data-entry-filter="all" aria-pressed="false" aria-controls="research-results">All Publications</button>
   </div>
 </div>
-{% if site.data.research.size > 0 %}
 <div class="research-results" id="research-results" data-research-results>
-  {% for entry in site.data.research %}{% include home/academic-entry.html entry=entry %}{% endfor %}
+  {% for entry in research_entries %}{% include home/academic-entry.html entry=entry %}{% endfor %}
 </div>
-{% else %}<p class="home-placeholder" id="research-results">Coming soon.</p>{% endif %}
+{% else %}<p class="home-placeholder" id="research-results">Coming soon, hopefully.</p>{% endif %}

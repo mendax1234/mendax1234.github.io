@@ -28,9 +28,7 @@ To publish, push to the repository's GitHub Pages branch.
 | JavaScript | `assets/js/` |
 | Images | `images/` |
 
-Chip Gallery and Research show “Coming soon” for now. When there's work to add, replace the examples in `_data/chips.yml` and `_data/research.yml`, and remove or disable their `placeholder` flags. The sample entries show the available fields; `selected` controls which entries appear in the initial Selected view.
-
-To display them, replace the matching paragraph in `_pages/about.md` with `{% include home/chip-gallery.html %}` or `{% include home/research.html %}`.
+News, Chip Gallery, and Research show “Coming soon, hopefully.” until there are entries to display. Add news in `_data/news.yml`. For chips and research, replace the examples in `_data/chips.yml` and `_data/research.yml`, and remove or disable their `placeholder` flags. The homepage picks them up automatically. The sample entries show the available fields; `selected` controls which entries appear in the initial Selected view.
 
 ## Adding images
 
