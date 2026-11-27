@@ -7,7 +7,10 @@
 {% assign seo_url = seo_url | default: site.github.url %}
 
 {% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% assign seo_title = page.title %}
+  {% unless page.title == site.title %}
+    {% assign seo_title = seo_title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% endunless %}
 {% endif %}
 
 {% if seo_title %}

@@ -1,5 +1,6 @@
 ---
 layout: academic-home
+title: "Wenbo (Daniel) Zhu"
 permalink: /
 author_profile: true
 redirect_from:
