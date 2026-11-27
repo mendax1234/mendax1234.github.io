@@ -1,15 +1,29 @@
-{% if site.data.news.size > 0 %}
-<p class="home-demo-note">Demo content — sample updates for previewing this layout.</p>
-<ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5">
-  {% for item in site.data.news %}
-  <li><strong>[{{ item.date }}]</strong> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>
-  {% endfor %}
-</ul>
-<div class="home-news__controls">
-  <button class="home-news__toggle" type="button" aria-controls="news-list" aria-expanded="false" aria-label="Expand news" hidden>
-    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-  </button>
-</div>
-{% else %}
-<p class="home-placeholder">News coming soon.</p>
-{% endif %}
+{% if site.data.news.size > 0 %}
+
+
+
+<ul class="home-news__list" id="news-list" data-collapsible-list data-initial-limit="5">
+
+  {% for item in site.data.news %}
+
+  <li><strong>[{{ item.date }}]</strong> {{ item.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+
+  {% endfor %}
+
+</ul>
+
+<div class="home-news__controls">
+
+  <button class="home-news__toggle" type="button" aria-controls="news-list" aria-expanded="false" aria-label="Expand news" hidden>
+
+    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+
+  </button>
+
+</div>
+
+{% else %}
+
+<p class="home-placeholder">Coming soon.</p>
+
+{% endif %}

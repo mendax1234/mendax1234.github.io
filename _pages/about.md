@@ -11,7 +11,9 @@ redirect_from:
 
 <span id="handwave" aria-hidden="true">👋🏻</span> Hi! I am a third-year undergraduate majoring in [Computer Engineering](https://ceg.nus.edu.sg/) at the [Department of Electrical and Computer Engineering](https://cde.nus.edu.sg/ece/), [National University of Singapore (NUS)](https://nus.edu.sg/).
 
-My research interests lie at the intersection of **computer architecture, hardware acceleration, and machine learning systems**. I am currently working on the design of a high-performance, multithreaded RISC-V processor under the supervision of Dr. Rajesh Panicker. Building on my experience with RISC-V processor design, I have also developed an RTL-based accelerator for efficient edge CNN inference on FPGAs under Dr. Rajesh's guidance. Continuing in this direction, I will be joining the Embedded Systems Laboratory at [EPFL](https://www.epfl.ch/) under the supervision of Prof. David Atienza, where I will work on designing and implementing a near-memory computing architecture to address the memory bottleneck and improve the performance and energy efficiency of deep neural network (DNN) inference.
+My research interests lie at the intersection of **computer architecture, hardware acceleration, and machine learning systems**. I am currently working on the design of a high-performance, multithreaded RISC-V processor under the supervision of [Dr. Rajesh Panicker](https://blog.nus.edu.sg/rajesh/). Building on my experience with RISC-V processor design, I have also developed an RTL-based accelerator for efficient edge CNN inference on FPGAs under Dr. Rajesh's guidance. Continuing in this direction, I will be joining the [Embedded Systems Laboratory (ESL)](https://www.epfl.ch/labs/esl/) at [EPFL](https://www.epfl.ch/) under the supervision of [Prof. David Atienza](https://people.epfl.ch/david.atienza), where I will work on designing and implementing a near-memory computing architecture to address the memory bottleneck and improve the performance and energy efficiency of deep neural network (DNN) inference.
+
+## 🔭 Research Vision {#research-vision}
 
 My long-term research goal is to **design energy-efficient machine learning systems through hardware-software co-design**. I believe this requires a deep understanding of both the underlying hardware architectures and the machine learning workloads running on them. With this in mind, I envision my research journey progressing through three interconnected stages:
 
@@ -27,32 +29,32 @@ I do see a link between the early days of computing and today's AI infrastructur
 {% include home/news.html %}
 
 ## 🖼️ Chip Gallery {#chip-gallery}
-{% include home/chip-gallery.html %}
+<p class="home-placeholder">Coming soon.</p>
 
 ## 📑 Research {#research}
-{% include home/research.html %}
+<p class="home-placeholder">Coming soon.</p>
 
 ## 🎓 Education {#education}
 
 <section class="institution-list" aria-label="Education">
   <article class="institution-card">
     <div class="institution-card__media">
-      <img src="/images/education/EPFL.webp" alt="EPFL logo" loading="lazy" decoding="async" width="320" height="214">
+      <img src="/images/education/EPFL-trimmed.webp" alt="EPFL logo" loading="lazy" decoding="async" width="600" height="338">
     </div>
     <div class="institution-card__body">
       <h3>École Polytechnique Fédérale de Lausanne</h3>
-      <p>Feb 2027 - Jun 2027</p>
+      <p class="education-date">Feb 2027 - Jun 2027</p>
       <p>Student Exchange Program with NUS</p>
     </div>
   </article>
 
   <article class="institution-card">
     <div class="institution-card__media">
-      <img src="/images/education/NUS.webp" alt="National University of Singapore logo" loading="lazy" decoding="async" width="320" height="214">
+      <img src="/images/education/NUS-trimmed.webp" alt="National University of Singapore logo" loading="lazy" decoding="async" width="600" height="338">
     </div>
     <div class="institution-card__body">
       <h3>National University of Singapore</h3>
-      <p>Aug 2024 - May 2028</p>
+      <p class="education-date">Aug 2024 - May 2028</p>
       <p><strong>CGPA: 4.92 / 5.00</strong></p>
       <p>B.E. in Computer Engineering</p>
     </div>

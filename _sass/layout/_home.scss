@@ -8,7 +8,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px 24px 56px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 .academic-home-page {
@@ -22,7 +22,7 @@
     font-size: 1.65em;
     line-height: 1.3;
   }
-  .home-content h2, .home-anchor { scroll-margin-top: 95px; }
+  .home-content h2, .home-anchor { scroll-margin-top: 0; }
   .home-placeholder { color: var(--global-text-color-light); }
   a:focus-visible, button:focus-visible {
     outline: 2px solid var(--global-link-color);
@@ -172,9 +172,9 @@
 
 /* Reference typography and greeting motion. */
 .academic-home, .masthead__inner-wrap, .page__footer {
-  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  font-family: $global-font-family;
 }
-.masthead__inner-wrap { font-size: 16px; }
+.masthead__inner-wrap { font-size: 1rem; }
 #handwave {
   display: inline-block;
   transform-origin: 75% 75%;
@@ -188,35 +188,158 @@
 }
 @media (prefers-reduced-motion: reduce) { #handwave { animation: none; } }
 
-/* Jiafei's source: 1280px outer container, fluid gutters below that,
-   and 6em gutters at the 1280px breakpoint. Use the same for every route. */
+/* Restore the original site's global width, gutters, and responsive type. */
 .academic-home,
 .masthead .masthead__inner-wrap,
 .page__footer footer {
-  max-width: 1280px;
-  font-size: 16.15px;
-  padding-left: clamp(1em, 4vw, 2.75em);
-  padding-right: clamp(1em, 4vw, 2.75em);
-}
-@media (min-width: 1280px) {
-  .academic-home,
-  .masthead .masthead__inner-wrap,
-  .page__footer footer { padding-left: 6em; padding-right: 6em; }
+  max-width: $x-large;
+  font-size: 1rem;
+  padding-left: 1em;
+  padding-right: 1em;
 }
 .academic-home-page .home-content > #about { margin-top: 0; }
-@media (max-width: 767px) { .academic-home { font-size: 16px; } }
 
 /* Active section changes must not alter navigation geometry. */
 .greedy-nav .visible-links a { font-weight: 400; }
 .greedy-nav .visible-links a[aria-current] { font-weight: 400; }
-/* On wide displays the TOC occupies the outer margin, leaving the
-   article aligned with the full homepage/archive content column. */
-@media (min-width: 1480px) {
-  .academic-blog.has-toc { grid-template-columns: 190px minmax(0, 1fr); }
-  .academic-blog.has-toc > .sidebar__right {
-    grid-column: 2; grid-row: 1;
-    margin-left: calc(100% + 24px);
-    width: min(200px, calc((100vw - 1086px) / 2 - 40px));
-  }
+/* Keep all three columns inside the centered global container. Equal side
+   tracks place the article itself on the viewport center line. */
+@media (min-width: 925px) {
+  .academic-blog.has-toc { grid-template-columns: 200px minmax(0, 1fr) 200px; gap: 32px; }
   .academic-blog.has-toc > .page { grid-column: 2; grid-row: 1; }
+  .academic-blog.has-toc > .sidebar__right { grid-column: 3; grid-row: 1; margin-left: 0; width: 100%; }
 }
+/* Blog archive: restore the original four/two/one-column layout. */
+.academic-blog > .archive .blog-card-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+}
+@media (max-width: 768px) {
+  .academic-blog > .archive .blog-card-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .academic-blog > .archive .blog-card-list { grid-template-columns: 1fr; }
+}
+
+/* Related posts: original three-card row, separate from the archive grid. */
+.academic-blog .blog-card-list--related { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 768px) {
+  .academic-blog .blog-card-list--related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .academic-blog .blog-card-list--related { grid-template-columns: 1fr; }
+}
+
+/* Identical profile geometry across homepage, archive, and posts. */
+.home-profile .author__name { font-family: $global-font-family; font-size: 20px; font-weight: 700; letter-spacing: normal; }
+@media (min-width: 925px) {
+  .academic-home { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  .academic-blog.has-toc { grid-template-columns: 220px minmax(0, 1fr) 220px; }
+}
+/* Never animate layout dimensions while a new document is settling. */
+.home-profile *, .academic-home .page__content p, .academic-home .page__title { transition: color .18s ease, background-color .18s ease; }
+
+/* A modest right gutter shortens reading lines without crowding the rows. */
+@media (min-width: 925px) {
+  .academic-home-page .academic-home { grid-template-columns: 220px minmax(0, 1fr) 96px; }
+  .academic-home-page .home-content { grid-column: 2; }
+  .academic-home-page .home-profile {
+    position: fixed;
+    top: calc(var(--masthead-height, 70px) + 24px);
+    width: 220px;
+    max-height: calc(100dvh - var(--masthead-height, 70px) - 40px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Academic rows: title first, then authors/dates, description, and resources. */
+.academic-home-page .institution-card {
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr);
+  gap: 24px;
+  padding: 24px 0;
+}
+.academic-home-page .institution-card__body {
+  h3 { font-size: 20px; font-weight: 650; line-height: 1.35; margin: 0 0 10px; color: var(--global-text-color); }
+  p { font-size: 16px; line-height: 1.55; margin: 0 0 10px; }
+  .research-authors, .education-date { font-size: 14px; line-height: 1.5; color: var(--global-text-color-light); }
+  .research-venue { font-size: 14px; margin-bottom: 12px; }
+}
+.academic-home-page .home-demo-links { gap: 8px; }
+.academic-home-page .home-demo-links span {
+  font-size: 14px; line-height: 1.4; padding: 5px 10px;
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--global-text-color-light); background: var(--global-code-background-color);
+}
+.academic-home-page .publication-legend { font-size: 13px; line-height: 1.5; color: var(--global-text-color-light); gap: 4px 14px; }
+.academic-home-page .publication-switch button { font-size: 14px; line-height: 1.3; min-height: 36px; }
+.academic-home-page .research-toolbar { margin-bottom: 16px; gap: 12px 20px; }
+.academic-home-page .home-demo-note { font-size: 13px; line-height: 1.5; }
+@media (min-width: 925px) and (max-width: 1100px) {
+  .academic-home-page .academic-home { grid-template-columns: 220px minmax(0, 1fr) 48px; gap: 24px; }
+}
+@media (max-width: 767px) {
+  .academic-home-page .institution-card { grid-template-columns: 1fr; gap: 16px; }
+  .academic-home-page .institution-card__body h3 { font-size: 19px; }
+}
+/* Match the reference's justified prose while preserving UI alignment. */
+.academic-home-page .home-content > p:not([align]):not([style*="text-align"]):not(:has(img, video, iframe, picture)),
+.academic-home-page .home-content > ol > li,
+.academic-home-page .home-content > ul > li,
+.academic-blog .page__content p:not([align]):not([style*="text-align"]):not(:has(img, video, iframe, picture)),
+.academic-blog .page__content li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+/* Tightly cropped education logos need just one layer of intentional spacing. */
+.academic-home .institution-list .institution-card__media {
+  display: flex; align-items: center; justify-content: center;
+}
+.academic-home .institution-list .institution-card__media img {
+  width: 78%; height: auto; max-height: 78%; padding: 0; object-fit: contain;
+}
+
+/* Preserve the original responsive frames; logo scale lives in the image. */
+.academic-home .institution-list .institution-card__media img {
+  width: 100%; height: 100%; max-height: none; padding: 0; object-fit: contain;
+}
+
+/* One anchor offset only: scroll-padding and scroll-margin otherwise add up. */
+html:has(body.academic-home-page) {
+  scroll-padding-top: calc(var(--masthead-height, 70px) + 24px);
+}
+
+/* History traversal must restore immediately. TOC clicks opt into smooth
+   scrolling explicitly, avoiding a second scroll on Back/Forward. */
+html:has(.academic-blog.has-toc) { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Related cards are already a tiny list; keep them fully rendered and let
+   normal navigation paint the destination without a frozen page snapshot. */
+.academic-blog .blog-card-list--related .blog-card {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+/* Keep the shared chrome visible while fetching a page; no frozen snapshots. */
+html.is-navigating, html.is-navigating a { cursor: progress; }
+.academic-home [tabindex="-1"]:focus { outline: none; }
+
+/* Compact Academic Pages profile hierarchy, independent of prose sizing. */
+.home-profile .author__name {
+  font-family: $sans-serif; font-size: 18px; font-weight: 700; line-height: 1.35;
+  margin: 16px 0 10px; text-align: left;
+}
+.home-profile .author__bio {
+  font-family: $sans-serif; font-size: 14px; font-weight: 400; line-height: 1.6;
+  color: var(--global-text-color-light); text-align: left;
+}
+.home-profile .author__urls li { font-family: $sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.home-profile .author__urls a { font-weight: 400; }
+/* Authored image alignment and image widths take precedence over justification. */
+.academic-blog .page__content p:has(> img),
+.academic-blog .page__content p:has(> a > img),
+.academic-blog .page__content p:has(> video),
+.academic-blog .page__content figure { text-align: center; }
+.academic-blog .page__content p[align="center"] { text-align: center; }
+.academic-blog .page__content p[align="left"] { text-align: left; }
+.academic-blog .page__content p[align="right"] { text-align: right; }

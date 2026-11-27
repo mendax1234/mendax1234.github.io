@@ -1,4 +1,19 @@
-document.addEventListener('DOMContentLoaded', () => {
+let homeLifecycle;
+function initializeHome() {
+  homeLifecycle?.abort();
+  const lifecycle = new AbortController();
+  homeLifecycle = lifecycle;
+  const listen = (target, type, callback, options = {}) => target?.addEventListener(type, callback, { ...options, signal: lifecycle.signal });
+
+  const masthead = document.querySelector('.masthead');
+  if (masthead) {
+    const syncProfileOffset = () => document.documentElement.style.setProperty('--masthead-height', `${masthead.offsetHeight}px`);
+    syncProfileOffset();
+    const observer = new ResizeObserver(syncProfileOffset);
+    observer.observe(masthead);
+    lifecycle.signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  }
+
   document.querySelectorAll('[data-collapsible-list]').forEach((list) => {
     const toggle = document.querySelector(`[aria-controls="${list.id}"]`);
     if (!toggle) return;
@@ -18,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     extra.forEach(item => { item.hidden = true; });
     toggle.hidden = false;
     updateControl();
-    toggle.addEventListener('click', () => {
+    listen(toggle, 'click', () => {
       const from = list.getBoundingClientRect().height;
       if (animation) animation.cancel();
       expanded = !expanded;
@@ -40,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.querySelectorAll('[data-entry-filter]').forEach(button => {
-    button.addEventListener('click', () => {
+    listen(button, 'click', () => {
       const research = document.getElementById(button.getAttribute('aria-controls'));
       if (!research) return;
       const selected = button.dataset.entryFilter === 'selected';
@@ -57,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const links = Array.from(document.querySelectorAll('#site-nav a')).filter((link) => link.hash && document.getElementById(link.hash.slice(1)));
-  links.forEach((link) => link.addEventListener('click', () => {
+  links.forEach((link) => listen(link, 'click', () => {
     const menu = document.querySelector('#site-nav .hidden-links');
     const button = document.querySelector('#site-nav > button');
     if (menu && button && !menu.classList.contains('hidden')) button.click();
@@ -67,7 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeSectionId;
   const update = () => {
     pending = false;
-    const offset = (document.querySelector('.masthead')?.offsetHeight || 70) + 40;
+    // Match the homepage's scroll-padding, allowing two pixels for rounding.
+    const offset = (document.querySelector('.masthead')?.offsetHeight || 70) + 26;
     let active = sections[0];
     sections.forEach((section) => { if (section.getBoundingClientRect().top <= offset) active = section; });
     if (activeSectionId === active?.id) return;
@@ -78,7 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
   const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
+  listen(window, 'scroll', schedule, { passive: true });
+  listen(window, 'resize', schedule);
   update();
-});
+
+}
+document.addEventListener('DOMContentLoaded', initializeHome);
+document.addEventListener('site:navigated', initializeHome);

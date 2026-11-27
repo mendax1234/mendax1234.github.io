@@ -1,5 +1,5 @@
 <div class="research-toolbar">
-  <div class="publication-legend"><span>* equal contribution</span><span>† second authors</span><span>‡ equal advising</span><span>§ core contributors</span></div>
+  <div class="publication-legend"><span>* equal contribution</span><span>† second authors</span><span>§ core contributors</span></div>
   <div class="publication-switch" role="group" aria-label="Research view">
     <button type="button" data-entry-filter="selected" aria-pressed="true" aria-controls="research-results">Selected</button>
     <button type="button" data-entry-filter="all" aria-pressed="false" aria-controls="research-results">All Publications</button>
@@ -12,9 +12,9 @@
     <div class="institution-card__media demo-media"><img src="{{ '/images/500x300.png' | relative_url }}" alt="Research placeholder {{ number }}" width="500" height="300" loading="lazy"></div>
     <div class="institution-card__body">
       <h3>Research project — placeholder {{ number }}</h3>
-      <p>Example Author A*, Example Author B*†, Example Advisor‡</p>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <p><strong>Demo publication · details coming soon</strong></p>
+      <p class="research-authors">Example Author A<sup>*</sup>, Example Author B<sup>*†</sup>, Example Contributor<sup>§</sup></p>
+      <p class="research-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="research-venue"><strong>Demo publication · details coming soon</strong></p>
       <div class="home-demo-links"><span><i class="fas fa-file-alt" aria-hidden="true"></i> Paper forthcoming</span><span><i class="fab fa-github" aria-hidden="true"></i> Code forthcoming</span></div>
     </div>
   </article>

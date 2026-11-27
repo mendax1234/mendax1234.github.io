@@ -36,7 +36,7 @@ Use optimized JPG, PNG, WebP, or MP4 files. Keep file sizes modest because these
 
 | Surface | Ratio | Notes |
 | --- | ---: | --- |
-| Institution images | `3:2` | Best for logos or campus/school marks. Prefer transparent PNG or SVG-like logo exports when possible. |
+| Education logos | `16:9` | Transparent 600 × 338px WebP canvas; centered logo occupies 64% of the image width. Frame remains responsive. |
 | Publication media | `4:3` | Used as a full-bleed left preview in publication cards. Important content is centered automatically. |
 | Portfolio media | `4:3` | Used as a full-bleed left preview in portfolio cards. Center key visual details to avoid edge cropping. |
 | Blog post media | `2:1` | Used in compact blog cards and social previews. Works best with clear subject matter and limited text. |
@@ -114,3 +114,13 @@ This site is built from the Academic Pages/Minimal Mistakes ecosystem and custom
     <img src="https://clustrmaps.com/map_v2.png?cl=ffffff&w=500&t=tt&d=Z-7P-c__jyKWkEFWv6kpimyIUKQSYn8vWo0XVWtk0gE" alt="ClustrMaps" />
   </a>
 </div>
+
+### Education logo sizing
+
+Keep the existing responsive **16:9 education frames** and row layout. Adjust the logo inside the image rather than changing the frame dimensions.
+
+- Export each logo on a **600 × 338px transparent canvas**.
+- Center the visible logo at **384px wide (64% of the canvas width)**, preserving its aspect ratio. The surrounding transparent space keeps the mark smaller inside the existing frame.
+- Current assets: `images/education/EPFL-trimmed.webp` and `images/education/NUS-trimmed.webp`, both **600 × 338px**. The filenames are retained for compatibility.
+- CSS displays the entire canvas without additional image padding. The frame supplies the rounded corners and theme background.
+- Originals remain unchanged. To regenerate, install Pillow (`python -m pip install Pillow`) and run `python scripts/prepare_education_logos.py` from the repository root. Change `LOGO_WIDTH` to adjust only the mark's size.

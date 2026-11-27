@@ -14,8 +14,18 @@ layout: default
   {% endunless %}
 {% endif %}
 
+{% assign article_content = content %}
+{% assign toc_markup = '' %}
+{% assign toc_start = '<aside class="sidebar__right sticky" data-toc-container>' %}
+{% if page.collection == 'posts' and content contains toc_start %}
+  {% assign toc_tail = content | split: toc_start | last %}
+  {% assign toc_body = toc_tail | split: '</aside>' | first %}
+  {% capture toc_markup %}{{ toc_start }}{{ toc_body }}</aside>{% endcapture %}
+  {% assign article_content = content | remove: toc_markup %}
+{% endif %}
+
 {% if page.layout == 'posts' or page.collection == 'posts' %}
-<div class="academic-home academic-blog" role="main">
+<div class="academic-home academic-blog{% if toc_markup != empty %} has-toc{% endif %}" role="main">
   <aside class="home-profile" aria-label="Profile">{% include author-profile.html %}</aside>
 {% else %}
 <div id="main" role="main">
@@ -56,7 +66,7 @@ layout: default
       {% endunless %}
 
       <section class="page__content" itemprop="text">
-        {{ content }}
+        {{ article_content }}
 
         {% if page.citation and page.paperurl %}
           <p style="font-size: smaller">Recommended citation: {{ page.citation }} <a href="{{ page.paperurl }}"><u>{{ page.paperurl }}</u></a></p>
@@ -85,6 +95,7 @@ layout: default
       {% include comments.html %}
     {% endif %}
   </article>
+  {{ toc_markup }}
 
   {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
   {% if page.id and page.related and site.related_posts.size > 0 %}
@@ -94,7 +105,7 @@ layout: default
       {% endif %}
       <div class="blog-card-list blog-card-list--related">
         {% comment %}<!--check for common tags in related https://blog.webjeda.com/jekyll-related-posts/ -->{% endcomment %}
-        {% assign maxRelated = 4 %}
+        {% assign maxRelated = 3 %}
         {% assign minCommonTags =  1 %}
         {% assign maxRelatedCounter = 0 %}
         {% assign includedPosts = "" %}

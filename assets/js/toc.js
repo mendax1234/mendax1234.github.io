@@ -1,4 +1,10 @@
-document.addEventListener("DOMContentLoaded", () => {
+let tocLifecycle;
+function initializeToc() {
+  tocLifecycle?.abort();
+  const lifecycle = new AbortController();
+  tocLifecycle = lifecycle;
+  const listen = (target, type, callback, options = {}) => target?.addEventListener(type, callback, { ...options, signal: lifecycle.signal });
+
   const desktopBreakpoint = 925;
   const fallbackMastheadHeight = 70;
   const tocContainer = document.querySelector("[data-toc-container]");
@@ -13,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // A grid sibling reserves actual space; a floating sticky TOC overlaps long posts.
   const academicLayout = tocContainer.closest('.academic-blog');
-  if (academicLayout) {
+  if (academicLayout && tocContainer.parentElement !== academicLayout) {
     academicLayout.classList.add('has-toc');
     academicLayout.querySelector(':scope > .page').after(tocContainer);
   }
@@ -72,11 +78,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  let currentActiveLink = null;
   const setActiveTocLink = (activeLink) => {
-    if (!activeLink) {
+    if (!activeLink || activeLink === currentActiveLink) {
       return;
     }
 
+    currentActiveLink = activeLink;
     tocItems.forEach((item) => item.classList.remove("active"));
     activeLink.closest("li")?.classList.add("active");
   };
@@ -116,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
   syncTocMetrics();
   syncActiveHeading();
 
-  tocToggle.addEventListener("click", () => {
+  listen(tocToggle, "click", () => {
     if (tocContainer.classList.contains("is-open")) {
       closeToc();
       return;
@@ -125,24 +133,43 @@ document.addEventListener("DOMContentLoaded", () => {
     openToc();
   });
 
-  tocClose?.addEventListener("click", closeToc);
-  tocBackdrop?.addEventListener("click", closeToc);
+  listen(tocClose, "click", closeToc);
+  listen(tocBackdrop, "click", closeToc);
 
   tocLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      if (window.innerWidth < desktopBreakpoint) {
-        window.setTimeout(closeToc, 120);
-      }
+    listen(link, "click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const hash = link.getAttribute("href");
+      const heading = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!heading) return;
+      event.preventDefault();
+      closeToc();
+      // Push the anchor without triggering a second native hash scroll.
+      // Keep native history restoration enabled for Back/Forward.
+      if (location.hash !== hash) history.pushState(null, "", hash);
+      heading.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start"
+      });
     });
   });
 
-  window.addEventListener("resize", syncTocMetrics);
-  window.addEventListener("orientationchange", syncTocMetrics);
-  window.addEventListener("scroll", requestActiveHeadingSync, { passive: true });
+  listen(window, "pageshow", () => {
+    syncTocMetrics();
+    requestActiveHeadingSync();
+  });
+  listen(window, "popstate", requestActiveHeadingSync);
+  listen(window, "hashchange", requestActiveHeadingSync);
+  listen(window, "resize", syncTocMetrics);
+  listen(window, "orientationchange", syncTocMetrics);
+  listen(window, "scroll", requestActiveHeadingSync, { passive: true });
 
-  document.addEventListener("keydown", (event) => {
+  listen(document, "keydown", (event) => {
     if (event.key === "Escape") {
       closeToc();
     }
   });
-});
+
+}
+document.addEventListener('DOMContentLoaded', initializeToc);
+document.addEventListener('site:navigated', initializeToc);
