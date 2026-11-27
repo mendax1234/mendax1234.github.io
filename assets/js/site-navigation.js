@@ -43,10 +43,21 @@ async function navigate(url, { pop = false, y = 0 } = {}) {
     // Retain the actual profile node and the rest of the page chrome.
     const profile = oldShell.querySelector(':scope > .home-profile');
     const newProfile = newShell.querySelector(':scope > .home-profile');
-    if (profile && newProfile) newProfile.replaceWith(profile);
+    if (profile && newProfile) {
+      // The homepage uses h1 for the name; posts reserve h1 for their title.
+      const name = profile.querySelector('.author__name');
+      const newName = newProfile.querySelector('.author__name');
+      if (name && newName && name.tagName !== newName.tagName) name.replaceWith(newName);
+      newProfile.replaceWith(profile);
+    }
     document.body.className = next.body.className;
     oldShell.replaceWith(newShell);
     document.title = next.title;
+    // Keep page-specific metadata in sync with the displayed article.
+    for (const selector of ['link[rel="canonical"]', 'meta[name="description"]', 'meta[property^="og:"]', 'meta[name^="twitter:"]', 'script[type="application/ld+json"]']) {
+      document.head.querySelectorAll(selector).forEach(node => node.remove());
+      next.head.querySelectorAll(selector).forEach(node => document.head.appendChild(node.cloneNode(true)));
+    }
     currentKey = keyOf(url);
     document.querySelectorAll('#site-nav a[href]').forEach(link => {
       const target = new URL(link.href);

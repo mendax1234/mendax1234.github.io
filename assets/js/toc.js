@@ -39,12 +39,14 @@ function initializeToc() {
     .filter(Boolean);
 
   const closeToc = () => {
+    const restoreFocus = tocPanel.contains(document.activeElement);
     tocContainer.classList.remove("is-open");
     tocToggle.setAttribute("aria-expanded", "false");
 
     if (tocBackdrop) {
       tocBackdrop.hidden = true;
     }
+    if (restoreFocus && window.innerWidth < desktopBreakpoint) tocToggle.focus({ preventScroll: true });
   };
 
   const openToc = () => {
@@ -86,7 +88,9 @@ function initializeToc() {
 
     currentActiveLink = activeLink;
     tocItems.forEach((item) => item.classList.remove("active"));
+    tocLinks.forEach((link) => link.removeAttribute("aria-current"));
     activeLink.closest("li")?.classList.add("active");
+    activeLink.setAttribute("aria-current", "location");
   };
 
   const syncActiveHeading = () => {
@@ -151,6 +155,8 @@ function initializeToc() {
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start"
       });
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
     });
   });
 

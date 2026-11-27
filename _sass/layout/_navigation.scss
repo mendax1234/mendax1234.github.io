@@ -170,7 +170,7 @@
 
 .greedy-nav {
   position: relative;
-  min-width: 250px;
+  min-width: 0;
   background: var(--global-bg-color);
 
   a {
@@ -188,6 +188,8 @@
   button {
     position: absolute;
     height: 2.5rem;
+    min-width: 44px;
+    min-height: 44px;
     right: 0;
     padding: 0 0.5rem;
     border: 0;
@@ -196,6 +198,11 @@
     color: var(--global-text-color);
     cursor: pointer;
     z-index: 100;
+
+    &:focus-visible {
+      outline: 2px solid var(--global-link-color);
+      outline-offset: 3px;
+    }
   }
 
   .visible-links {
@@ -530,7 +537,6 @@
     padding-left: 0.8rem;
     font-weight: 400;
     color: var(--global-text-color-light);
-    opacity: 0.82;
     font-size: inherit;
     border-radius: 0.65rem;
   }
@@ -582,14 +588,10 @@
   .sidebar__right.is-open .toc {
     opacity: 1;
     visibility: visible;
+    // Reveal immediately so keyboard focus can enter while opacity animates.
+    transition: opacity 0.22s ease, transform 0.22s ease;
     transform: translateY(0) scale(1);
     pointer-events: auto;
-  }
-
-  .sidebar__right.is-open .toc__toggle {
-    opacity: 0;
-    transform: scale(0.94);
-    pointer-events: none;
   }
 
   .toc__menu {

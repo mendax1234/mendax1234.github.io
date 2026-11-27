@@ -11,7 +11,7 @@
   };
 
   function currentSetting() {
-    return window.getSiteThemeSetting ? window.getSiteThemeSetting() : "system";
+    return document.documentElement.getAttribute("data-theme-setting") || "system";
   }
 
   function setTheme(setting) {

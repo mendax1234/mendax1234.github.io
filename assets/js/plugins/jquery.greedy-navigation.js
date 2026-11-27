@@ -55,6 +55,8 @@ function updateNav() {
     }
   }
 
+  $btn.attr('aria-expanded', String(!$hlinks.hasClass('hidden')));
+
   // Keep counter updated
   $btn.attr("count", breaks.length);
 
@@ -83,6 +85,21 @@ if (screen.orientation && screen.orientation.addEventListener) {
 $btn.on('click', function () {
   $hlinks.toggleClass('hidden');
   $(this).toggleClass('close');
+  $(this).attr('aria-expanded', String(!$hlinks.hasClass('hidden')));
+});
+
+$nav.on('keydown', function (event) {
+  if (event.key === 'Escape' && !$hlinks.hasClass('hidden')) {
+    $hlinks.addClass('hidden');
+    $btn.removeClass('close').attr('aria-expanded', 'false').trigger('focus');
+  }
+});
+
+$(document).on('click', function (event) {
+  if (!$(event.target).closest('#site-nav').length) {
+    $hlinks.addClass('hidden');
+    $btn.removeClass('close').attr('aria-expanded', 'false');
+  }
 });
 
 updateNav();

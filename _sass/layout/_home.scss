@@ -106,7 +106,7 @@
 .masthead .masthead__inner-wrap { max-width: 1200px; padding-inline: 24px; }
 .greedy-nav { margin-right: 52px; }
 .greedy-nav .visible-links #theme-toggle { position: absolute; right: -52px; top: 0; }
-.greedy-nav .visible-links #theme-toggle a { margin: 0; width: 32px; min-height: 44px; }
+.greedy-nav .visible-links #theme-toggle a { margin: 0; width: 44px; min-height: 44px; }
 .greedy-nav .visible-links li:first-child { font-weight: normal; }
 .greedy-nav .visible-links a[aria-current] { color: var(--global-link-color); font-weight: 400; }
 .greedy-nav .visible-links a[aria-current]::before { transform: scaleX(1); background: var(--global-link-color); }
@@ -178,7 +178,7 @@
 #handwave {
   display: inline-block;
   transform-origin: 75% 75%;
-  animation: handwave 2.5s ease-in-out infinite;
+  animation: handwave 2.5s ease-in-out 2;
 }
 @keyframes handwave {
   0%, 50%, 100% { transform: rotate(0deg); }
@@ -352,4 +352,15 @@ html.is-navigating, html.is-navigating a { cursor: progress; }
   transition: color .18s ease, border-color .18s ease;
   &:hover { color: var(--global-link-color); border-color: var(--global-link-color); }
   &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
+}
+
+/* Left alignment avoids stretched word spacing on narrow reading columns. */
+@media (max-width: 767px) {
+  .academic-home-page .home-content > p:not([align]):not([style*="text-align"]):not(:has(img, video, iframe, picture)),
+  .academic-home-page .home-content > ol > li,
+  .academic-home-page .home-content > ul > li,
+  .academic-blog .page__content p:not([align]):not([style*="text-align"]):not(:has(img, video, iframe, picture)),
+  .academic-blog .page__content li { text-align: left; }
+
+  .home-profile .author__urls a { min-height: 44px; display: inline-flex; align-items: center; }
 }
