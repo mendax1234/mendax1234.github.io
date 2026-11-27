@@ -1,22 +1,38 @@
 ---
-permalink: / 
+layout: academic-home
+permalink: /
 author_profile: true
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
 ---
 
-I am a third-year undergraduate at [the Department of Electrical and Computer Engineering](https://cde.nus.edu.sg/ece/), [National University of Singapore](https://nus.edu.sg/), majoring in [Computer Engineering](https://ceg.nus.edu.sg/).
+## About {#about}
 
-I'm passionate about connecting ideas across different disciplines - electronics, computer science, mathematics, physics, geography, and even music - to solve real-world engineering problems. I believe many breakthroughs emerge at the intersection of fields, where elegant techniques and design principles from one domain can be adapted to drive innovation in another.
+<span id="handwave" aria-hidden="true">👋🏻</span> Hi! I am a third-year undergraduate majoring in [Computer Engineering](https://ceg.nus.edu.sg/) at the [Department of Electrical and Computer Engineering](https://cde.nus.edu.sg/ece/), [National University of Singapore (NUS)](https://nus.edu.sg/).
 
-My research interests are in neural network accelerator design, system-on-chip (SoC) design, high-performance CPU design, and VLSI chip design.
+My research interests lie at the intersection of **computer architecture, hardware acceleration, and machine learning systems**. I am currently working on the design of a high-performance, multithreaded RISC-V processor under the supervision of Dr. Rajesh Panicker. Building on my experience with RISC-V processor design, I have also developed an RTL-based accelerator for efficient edge CNN inference on FPGAs under Dr. Rajesh's guidance. Continuing in this direction, I will be joining the Embedded Systems Laboratory at [EPFL](https://www.epfl.ch/) under the supervision of Prof. David Atienza, where I will work on designing and implementing a near-memory computing architecture to address the memory bottleneck and improve the performance and energy efficiency of deep neural network (DNN) inference.
 
-<!-- Selected Publications
------- -->
+My long-term research goal is to **design energy-efficient machine learning systems through hardware-software co-design**. I believe this requires a deep understanding of both the underlying hardware architectures and the machine learning workloads running on them. With this in mind, I envision my research journey progressing through three interconnected stages:
 
-Education
-------
+1. **Hardware (Current Focus):** Develop a solid understanding of computer architectures, particularly CPUs, GPUs, and TPUs, and gain hands-on experience designing and implementing hardware accelerators on FPGAs and ASICs.
+2. **Software (Next Step):** Deepen my understanding of neural networks, large language models (LLMs), and modern machine learning systems, with particular attention to how computational workloads are mapped onto hardware.
+3. **Hardware-Software Co-design (Long-term Goal):** Bring these two perspectives together to co-design machine learning systems optimized for performance and energy efficiency (hopefully drawing inspiration from other fields along the way!).
+
+My interest in this field dates back to secondary school, when I came across The Peak of the Wave by Dr. Wu Jun on my father's bookshelf. I was fascinated by the evolution of computing, from early room-sized computers such as ENIAC to the compact yet powerful devices we use today thanks to the advances in computer architecture and semiconductor technology.
+
+I do see a link between the early days of computing and today's AI infrastructure, as both involve large, energy-intensive computing systems. My experience volunteering in a rainforest restoration course at NUS has also deepened my concern for environmental sustainability. With these experiences in mind, I do believe that addressing the growing energy consumption and environmental impact of AI requires a deep understanding of both hardware and software, and more importantly, how they can be designed and optimized together.
+
+## 🔥 News {#news}
+{% include home/news.html %}
+
+## 🖼️ Chip Gallery {#chip-gallery}
+{% include home/chip-gallery.html %}
+
+## 📑 Research {#research}
+{% include home/research.html %}
+
+## 🎓 Education {#education}
 
 <section class="institution-list" aria-label="Education">
   <article class="institution-card">
@@ -41,6 +57,12 @@ Education
       <p>B.E. in Computer Engineering</p>
     </div>
   </article>
+</section>
 
-<!-- Work Experience
------- -->
+## 🏆 Awards {#awards}
+
+- 2026: Deans' List, Semester 2, AY2025/26 (NUS College of Design and Engineering and School of Computing)
+- 2026: NUS College of Design and Engineering Annual Prize, donated by Industrial Electronics & Engineering Ltd (Best student in the area of Embedded Hardware System Design)
+- 2026: 1st and 2nd Prize Winner at the [NUS ExCEllence 2026 ECE Project Showcase](https://cde.nus.edu.sg/ece/news/showcasing-innovation-and-talent-highlights-from-excellence-2026-ece-project-showcase/) (BEng Course Projects Category)
+- 2022: Dean's List Finalist in the [2022 FIRST Robotics Competition](https://www.thebluealliance.com/event/2022zhha#awards)
+- 2021: Outstanding Student of the Cyber Security Workstation of Shanghai Jiao Tong University

@@ -38,3 +38,9 @@ html[data-theme-setting="dark"] #theme-toggle {
     display: inline-block;
   }
 }
+
+/* Match navigation links: mouse clicks have no persistent focus box;
+   keyboard focus uses the same underline in the site's accent color. */
+#theme-toggle a:focus { outline: none; box-shadow: none; }
+#theme-toggle a:focus-visible { outline: none; }
+#theme-toggle a:focus-visible::before { transform: scaleX(1); background: var(--global-link-color); }

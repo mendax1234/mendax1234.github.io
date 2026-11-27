@@ -14,8 +14,13 @@ layout: default
   {% endunless %}
 {% endif %}
 
+{% if page.layout == 'posts' or page.collection == 'posts' %}
+<div class="academic-home academic-blog" role="main">
+  <aside class="home-profile" aria-label="Profile">{% include author-profile.html %}</aside>
+{% else %}
 <div id="main" role="main">
   {% include sidebar.html %}
+{% endif %}
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
@@ -89,7 +94,7 @@ layout: default
       {% endif %}
       <div class="blog-card-list blog-card-list--related">
         {% comment %}<!--check for common tags in related https://blog.webjeda.com/jekyll-related-posts/ -->{% endcomment %}
-        {% assign maxRelated = 3 %}
+        {% assign maxRelated = 4 %}
         {% assign minCommonTags =  1 %}
         {% assign maxRelatedCounter = 0 %}
         {% assign includedPosts = "" %}
@@ -124,7 +129,7 @@ layout: default
         {% assign remainingRelated = maxRelated | minus: maxRelatedCounter %}
         {% for post in site.related_posts %}
           {% if remainingRelated > 0 %}
-            {% unless includedPosts contains post.url %}
+            {% unless includedPosts contains post.url or post.url == page.url %}
               {% include blog-card.html %}
               {% assign remainingRelated = remainingRelated | minus: 1 %}
               {% assign includedPosts = includedPosts | append: post.url | append: "," %}

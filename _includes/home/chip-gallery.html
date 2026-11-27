@@ -1,0 +1,15 @@
+<div class="research-toolbar">
+  <p class="home-demo-note">Demo content — placeholder chips for previewing this layout.</p>
+  <div class="publication-switch" role="group" aria-label="Chip gallery view">
+    <button type="button" data-entry-filter="selected" aria-pressed="true" aria-controls="chip-results">Selected</button>
+    <button type="button" data-entry-filter="all" aria-pressed="false" aria-controls="chip-results">All Chips</button>
+  </div>
+</div>
+<div class="research-results" id="chip-results">
+{% for number in (1..4) %}
+  <article class="institution-card" data-selected="{% if number <= 2 %}true{% else %}false{% endif %}"{% if number > 2 %} hidden{% endif %}>
+    <div class="institution-card__media demo-media"><img src="{{ '/images/500x300.png' | relative_url }}" alt="Chip placeholder {{ number }}" width="500" height="300" loading="lazy"></div>
+    <div class="institution-card__body"><h3>Chip gallery — placeholder {{ number }}</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p><strong>Demo chip · details coming soon</strong></p></div>
+  </article>
+{% endfor %}
+</div>

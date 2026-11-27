@@ -12,8 +12,13 @@ layout: default
   {% endunless %}
 {% endif %}
 
+{% if page.layout == 'posts' or page.collection == 'posts' %}
+<div class="academic-home academic-blog" role="main">
+  <aside class="home-profile" aria-label="Profile">{% include author-profile.html %}</aside>
+{% else %}
 <div id="main" role="main">
   {% include sidebar.html %}
+{% endif %}
 
   <div class="archive">
     {% unless page.header.overlay_color or page.header.overlay_image %}

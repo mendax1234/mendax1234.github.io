@@ -54,6 +54,12 @@
         event.stopImmediatePropagation();
         setTheme(nextSetting[currentSetting()]);
       }, true);
+      themeToggle.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setTheme(nextSetting[currentSetting()]);
+        }
+      });
       updateLabel();
     }
 

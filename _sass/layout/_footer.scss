@@ -90,3 +90,20 @@
     }
   }
 }
+
+
+/* Same compact map/image structure as the supplied reference footer. */
+.page__footer footer { padding-top: 16px; padding-bottom: 16px; }
+.footer-layout { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; line-height: 1.5; }
+.footer-sitemap { font-size: 16px; }
+.footer-social { display: flex; gap: 16px; margin: 10px 0 14px; font-size: 16px; }
+.footer-social a { display: inline-flex; align-items: center; }
+.footer-layout .page__footer-copyright { font-size: 12px; line-height: 1.6; }
+.footer-visitors { flex: 0 0 150px; width: 150px; max-width: 150px; }
+.footer-visitors a { display: block; overflow: hidden; border-radius: 12px; }
+.footer-visitors img { display: block; width: 100%; height: auto; border: 0; border-radius: 12px; }
+.footer-visitors__placeholder { font-size: 12px; }
+@media (max-width: 600px) {
+  .footer-layout { flex-direction: column; gap: 16px; }
+  .footer-visitors { flex-basis: auto; }
+}

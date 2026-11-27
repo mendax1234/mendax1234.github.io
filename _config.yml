@@ -162,6 +162,7 @@ include:
   - _pages
   - files
 exclude:
+  - jiafei1224.github.io
   - "*.sublime-project"
   - "*.sublime-workspace"
   - academicpages.github.io
@@ -357,3 +358,11 @@ compress_html:
   clippings: all
   ignore:
     envs: development
+
+# Paste the image src and destination URL from your MapMyVisitors embed.
+mapmyvisitors_image_url: ""
+mapmyvisitors_page_url: ""
+
+mapmyvisitors_script_url: "https://mapmyvisitors.com/map.js?cl=ffffff&w=a&t=tt&d=GSBKOHNn6xyy4zAYaxIXyLjcKoCuNYz3gvYcW5lDWtw&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff"
+
+mapmyvisitors_token: "GSBKOHNn6xyy4zAYaxIXyLjcKoCuNYz3gvYcW5lDWtw"

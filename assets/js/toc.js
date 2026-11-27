@@ -11,6 +11,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  // A grid sibling reserves actual space; a floating sticky TOC overlaps long posts.
+  const academicLayout = tocContainer.closest('.academic-blog');
+  if (academicLayout) {
+    academicLayout.classList.add('has-toc');
+    academicLayout.querySelector(':scope > .page').after(tocContainer);
+  }
+
   const tocLinks = Array.from(tocPanel.querySelectorAll('.toc__menu a[href^="#"]'));
   const tocItems = Array.from(tocPanel.querySelectorAll(".toc__menu li"));
   const tocHeadings = tocLinks

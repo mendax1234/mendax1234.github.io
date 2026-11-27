@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="academic-home">
+  <aside class="home-profile" aria-label="Profile">
+    {% include author-profile.html %}
+  </aside>
+  <main class="home-content" aria-label="About and academic profile">
+    {{ content }}
+  </main>
+</div>
+<script src="{{ '/assets/js/homepage.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
