@@ -18,13 +18,13 @@ My research interests lie at the intersection of **computer architecture, domain
 
 My long-term research goal is to **design energy-efficient machine learning systems through hardware-software co-design**. I believe this requires a deep understanding of both the underlying hardware architectures and the machine learning workloads running on them. With this in mind, I envision my research journey progressing through three interconnected stages:
 
-1. **Hardware (Current Focus):** Develop a solid understanding of computer architectures, particularly CPUs, GPUs, and TPUs, and gain hands-on experience designing and implementing hardware accelerators on FPGAs and ASICs.
+1. **Hardware (Current Focus):** Develop a solid understanding of computer architectures, particularly CPUs, GPUs, and TPUs, and gain hands-on experience designing and implementing hardware accelerators using FPGAs or ASICs.
 2. **Software (Next Step):** Deepen my understanding of neural networks, large language models (LLMs), and modern machine learning systems, with particular attention to how computational workloads are mapped onto hardware.
 3. **Hardware-Software Co-design (Long-term Goal):** Bring these two perspectives together to co-design machine learning systems optimized for performance and energy efficiency (hopefully drawing inspiration from other fields along the way!).
 
 My interest in this field dates back to secondary school, when I came across [The Peak of the Wave by Dr. Wu Jun](https://google.com/books?id=xxcMywEACAAJ) on my father's bookshelf. I was fascinated by the evolution of computing, from early room-sized computers such as ENIAC to the compact yet powerful devices we use today, made possible by advances in computer architecture and semiconductor technology.
 
-I do see a link between the early days of computing and today's AI infrastructure, as both involve large, energy-intensive computing systems. My experience volunteering in a rainforest restoration course at NUS has also deepened my concern for environmental sustainability. With these experiences in mind, I do believe that addressing the growing energy consumption and environmental impact of AI requires a deep understanding of both hardware and software, particularly how they can be designed and optimized together.
+I do see a link between the early days of computing and today's AI infrastructure, as both involve large, energy-intensive computing systems. My experience volunteering in a [rainforest restoration course at NUS](https://mendax1234.github.io/NUS-GEN2007/) has also deepened my concern for environmental sustainability. With these experiences in mind, I do believe that addressing the growing energy consumption and environmental impact of AI requires a deep understanding of both hardware and software, particularly how they can be designed and optimized together through hardware-software co-design.
 
 ## 🔥 News {#news}
 {% include home/news.html %}
