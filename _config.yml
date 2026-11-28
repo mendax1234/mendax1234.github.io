@@ -164,6 +164,7 @@ exclude:
   - CHANGELOG
   - config
   - Gemfile
+  - jiafei1224.github.io
   - LICENSE
   - local
   - log

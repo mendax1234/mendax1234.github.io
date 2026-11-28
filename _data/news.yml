@@ -1,2 +1,7 @@
 # Add news entries here, newest first.
-[]
+- date: "2026/04"
+  text: >-
+    My projects *Mach-V* and *VNN* won
+    <span class="home-news__award">1st and 2nd prize</span>, respectively,
+    in the BEng Course Projects category at the
+    [NUS ExCEllence 2026 ECE Project Showcase](https://cde.nus.edu.sg/ece/news/showcasing-innovation-and-talent-highlights-from-excellence-2026-ece-project-showcase/).

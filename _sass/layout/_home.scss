@@ -74,6 +74,8 @@
 }
 .home-news__list { position: relative; padding-left: 1.1em; margin: 0; }
 .home-news__list li::marker { color: var(--global-link-color); }
+.home-news__award { color: #cf222e; }
+html[data-theme="dark"] .home-news__award { color: #ff7b72; }
 .home-news__list.is-collapsed::after {
   content: ""; position: absolute; inset: auto 0 0; height: 2em;
   background: linear-gradient(transparent, var(--global-bg-color)); pointer-events: none;
