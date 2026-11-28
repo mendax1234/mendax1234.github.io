@@ -244,13 +244,27 @@ html[data-theme="dark"] .home-news__award { color: #ff7b72; }
   .academic-blog > .archive .blog-card-list { grid-template-columns: 1fr; }
 }
 
-/* Related posts: original three-card row, separate from the archive grid. */
-.academic-blog .blog-card-list--related { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 768px) {
-  .academic-blog .blog-card-list--related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Show only the recommendations that fit one row in the article column. */
+.academic-blog .page__related { container: related-posts / inline-size; }
+.academic-blog .blog-card-list--related {
+  grid-template-columns: minmax(0, 1fr);
+  .blog-card:nth-child(n + 2) { display: none; }
+  .blog-card__link:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: -3px;
+  }
 }
-@media (max-width: 600px) {
-  .academic-blog .blog-card-list--related { grid-template-columns: 1fr; }
+@container related-posts (min-width: 480px) {
+  .academic-blog .blog-card-list--related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    .blog-card:nth-child(2) { display: block; }
+  }
+}
+@container related-posts (min-width: 720px) {
+  .academic-blog .blog-card-list--related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    .blog-card:nth-child(3) { display: block; }
+  }
 }
 
 /* Identical profile geometry across homepage, archive, and posts. */
