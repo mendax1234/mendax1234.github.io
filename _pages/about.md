@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-## About {#about}
+# About {#about}
 
 <span id="handwave" aria-hidden="true">👋🏻</span> Hi! I am a third-year undergraduate majoring in [Computer Engineering](https://ceg.nus.edu.sg/) at the [Department of Electrical and Computer Engineering](https://cde.nus.edu.sg/ece/), [National University of Singapore (NUS)](https://nus.edu.sg/).
 

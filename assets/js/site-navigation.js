@@ -44,7 +44,7 @@ async function navigate(url, { pop = false, y = 0 } = {}) {
     const profile = oldShell.querySelector(':scope > .home-profile');
     const newProfile = newShell.querySelector(':scope > .home-profile');
     if (profile && newProfile) {
-      // The homepage uses h1 for the name; posts reserve h1 for their title.
+      // Preserve the destination's profile markup when retaining the sidebar.
       const name = profile.querySelector('.author__name');
       const newName = newProfile.querySelector('.author__name');
       if (name && newName && name.tagName !== newName.tagName) name.replaceWith(newName);

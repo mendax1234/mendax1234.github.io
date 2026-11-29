@@ -35,9 +35,6 @@
 }
 
 .page__title {
-  margin-top: 0;
-  line-height: 1;
-
   &+.page__meta {
     margin-top: -0.5em;
   }
@@ -48,12 +45,37 @@
   font-size: $type-size-4;
 }
 
+/* One title and section rhythm across the homepage, pages, and posts. */
+.home-content > h1,
+.page__title {
+  margin: 0 0 .75em;
+}
+
+.home-content > h2,
+.page__content h1,
+.page__content h2 {
+  margin: 2em 0 .65em;
+  font-size: $heading-section-size;
+}
+
+/* Dividers belong to second-level headings; first-level sections use space. */
+.home-content > h2,
+.page__content h2 {
+  padding-bottom: .4em;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
 .page__content {
   @include clearfix();
 
-  h2 {
-    padding-bottom: 0.5em;
-    border-bottom: 1px solid var(--global-border-color);
+  /* Older posts start their sections with Markdown # beneath the page title.
+     Keep their nested ## and ### visually subordinate without rewriting posts. */
+  &:has(> h1) {
+    h2 {
+      margin: 1.75em 0 .6em;
+      font-size: $heading-subsection-size;
+    }
+    h3 { font-size: 1em; }
   }
 
   p,

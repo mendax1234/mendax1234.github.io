@@ -40,6 +40,11 @@ $type-size-6                : 0.75em;   // ~12px
 $type-size-7                : 0.6875em; // ~11px
 $type-size-8                : 0.625em;  // ~10px
 
+/* Shared reading hierarchy, relative to the surrounding body copy. */
+$heading-title-size         : 1.84em;
+$heading-section-size       : 1.32em;
+$heading-subsection-size    : 1.125em;
+
 $global-font-family         : $sans-serif;
 $header-font-family         : $sans-serif;
 $caption-font-family        : $serif;
