@@ -291,8 +291,10 @@ html[data-theme="dark"] .home-news__award { color: #ff7b72; }
 
 /* Keep the profile anchored once there is room beside the content. */
 @media (min-width: 925px) {
-  .academic-home-page .home-content { grid-column: 2; }
-  .academic-home-page .home-profile {
+  .academic-home > .home-content,
+  .academic-home > .archive,
+  .academic-home > .page { grid-column: 2; }
+  .academic-home > .home-profile {
     position: fixed;
     top: calc(var(--masthead-height, 70px) + 24px);
     width: 220px;
