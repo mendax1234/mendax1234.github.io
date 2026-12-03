@@ -233,6 +233,12 @@
     "quality": 82,
     "max_width": 1920
   },
+  "images/posts/NUS-CEG-Y3S1-Recap/abstraction-updated.png": {
+    "sha256": "fc78d5b16183c3d6f5e349419a64b1f7ef83925b818342102952f7be9b94dd75",
+    "converter_version": 1,
+    "quality": 82,
+    "max_width": 1920
+  },
   "images/posts/NUS-DTK1234-DTJ/JTBD.png": {
     "sha256": "369eeb130f17ccb931efd35105df1ec86787ca1646ae9eb52bc5b244303ab694",
     "converter_version": 1,
