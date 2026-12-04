@@ -10,7 +10,7 @@ redirect_from:
 
 # About {#about}
 
-<span id="handwave" aria-hidden="true">👋🏻</span> Hi! I am a third-year [Computer Engineering](https://ceg.nus.edu.sg/) undergraduate at the [National University of Singapore](https://nus.edu.sg/) who loves drawing inspiration from and connecting ideas across different fields.
+<span id="handwave" aria-hidden="true">👋🏻</span> Hi! I am a third-year [Computer Engineering](https://ceg.nus.edu.sg/) undergraduate at the [National University of Singapore](https://nus.edu.sg/). I like to draw inspiration from and connect ideas across different fields to find new and interesting ways to solve problems.
 
 My research interests lie at the intersection of **computer architecture, domain-specific accelerators, and machine learning systems**. At NUS, I worked with [Dr. Rajesh Panicker](https://blog.nus.edu.sg/rajesh/) to design an in-order dual-issue superscalar RISC-V processor and a high-performance RTL-based CNN accelerator for efficient edge inference, both implemented on FPGAs. At [EPFL](https://www.epfl.ch/), I will be joining the [Embedded Systems Laboratory (ESL)](https://www.epfl.ch/labs/esl/) under [Prof. David Atienza](https://people.epfl.ch/david.atienza) to explore hardware-software co-design for a near-memory computing architecture, aiming to improve the performance and energy efficiency of deep neural network (DNN) inference.
 
