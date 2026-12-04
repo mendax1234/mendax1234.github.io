@@ -77,8 +77,12 @@
   grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
   gap: 24px;
   padding: 24px 0;
-  border-bottom: 1px solid var(--global-border-color);
   align-items: start;
+}
+/* Separate visible cards in Education, Research, and Chip Gallery, including
+   filtered lists whose final visible card may not be the last child. */
+.academic-home .institution-card:not([hidden]) ~ .institution-card:not([hidden]) {
+  border-top: 1px solid var(--global-border-color);
 }
 .academic-home .institution-card__media {
   overflow: hidden; aspect-ratio: 16 / 9; border-radius: 14px;
