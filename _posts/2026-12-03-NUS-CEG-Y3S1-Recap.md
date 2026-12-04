@@ -116,7 +116,7 @@ But regardless of where we all end up, I'm really grateful that our paths crosse
 
 Another unexpected highlight of living at PGP was discovering that there is actually a dedicated music room where I can practice the piano! Back when I was living at Temasek Hall, I could only use the public piano in the Comm Hall, which sometimes felt a little embarrassing because my piano skills weren't exactly great LOL. So having access to a dedicated music room at PGP was something I genuinely didn't expect!
 
-To me, this feels like a little miracle and a wonderful gift from HIM. It means that I can continue practicing the piano to praise HIM every Sunday, while also finding time to improve my skills and simply enjoy playing music as a way to relax and destress. And the fact that it was completely beyond my expectations makes me even more grateful. Praise HIM!
+To me, this was truly a miracle! I still vividly remember the first time I booked the music room, not knowing whether there would even be a piano inside. I remember telling myself that if there was one, I would praise HIM for such a wonderful and unexpected gift. And amazingly, when I opened the door, there were not just one, but three electronic pianos! At that moment, my heart was filled with nothing but gratitude. Praise HIM!
 
 ## IEEE-HKN
 
